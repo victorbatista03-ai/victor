@@ -1,0 +1,290 @@
+/* ==========================================
+   1. VARIÁVEIS CYBERPUNK RGB
+   ========================================== */
+:root {
+    --bg-deep: #030704;
+    --bg-card: #09120b;
+    --rgb-green: #39ff14;
+    --rgb-cyan: #00ffff;
+    --rgb-magenta: #ff00ff;
+    --text-main: #f0f7f3;
+    --text-dim: #7da087;
+}
+
+/* Reset e Configuração de Tela */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Consolas, sans-serif;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    overflow-x: hidden;
+    /* Fundo com efeito de grade cibernética */
+    background-image: 
+        linear-gradient(rgba(25, 50, 30, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(25, 50, 30, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+}
+
+/* Container de Alinhamento Global */
+.wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ==========================================
+   2. HEADER COM LETRAS ANIMADAS EM ONDA
+   ========================================== */
+.main-header {
+    text-align: center;
+    padding: 60px 0;
+    position: relative;
+}
+
+/* Container das letras animadas pelo JS */
+.neon-title {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-bottom: 15px;
+}
+
+.letter {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    display: inline-block;
+    animation: floatWave 2s infinite ease-in-out, rgbTextCycle 8s infinite linear;
+}
+
+/* Efeito físico de flutuação */
+@keyframes floatWave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Ciclo de Cores RGB no Texto */
+@keyframes rgbTextCycle {
+    0% { color: var(--rgb-green); text-shadow: 0 0 20px rgba(57,255,20,0.6); }
+    33% { color: var(--rgb-cyan); text-shadow: 0 0 20px rgba(0,255,255,0.6); }
+    66% { color: var(--rgb-magenta); text-shadow: 0 0 20px rgba(255,0,255,0.6); }
+    100% { color: var(--rgb-green); text-shadow: 0 0 20px rgba(57,255,20,0.6); }
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; text-shadow: 0 0 5px rgba(255,255,255,0); }
+    50% { opacity: 1; text-shadow: 0 0 10px var(--rgb-green); color: #fff; }
+}
+
+/* ==========================================
+   3. CARD GRID COM MOLDURA RGB DINÂMICA
+   ========================================== */
+.grid-agro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin: 60px 0;
+}
+
+/* O truque da borda RGB infinita */
+.rgb-card-border {
+    position: relative;
+    background: linear-gradient(60deg, var(--rgb-green), var(--rgb-cyan), var(--rgb-magenta), var(--rgb-green));
+    background-size: 300% 300%;
+    padding: 2px; /* Largura da borda neon */
+    border-radius: 12px;
+    animation: flowRGB 5s infinite linear;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.rgb-card-border:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+@keyframes flowRGB {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Corpo Interno do Card */
+.card-content {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.image-box {
+    position: relative;
+    overflow: hidden;
+    height: 200px;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.2) contrast(1.1);
+    transition: transform 0.5s ease;
+}
+
+.rgb-card-border:hover .image-box img {
+    transform: scale(1.1) rotate(1deg);
+}
+
+/* Tarja Tech sobreposta na foto */
+.tag-tech {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(3, 7, 4, 0.85);
+    border: 1px solid var(--rgb-cyan);
+    color: var(--rgb-cyan);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(0,255,255,0.4);
+}
+
+.text-box {
+    padding: 25px;
+}
+
+.text-box h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.text-box p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   4. TERMINAL INTERATIVO (RGB MATRIX CONSOLE)
+   ========================================== */
+.console-panel {
+    background-color: #020403;
+    border: 2px solid #162a19;
+    border-radius: 8px;
+    padding: 30px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0,255,0,0.1);
+}
+
+/* Barra superior estilo aplicativo/sistema */
+.console-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #112214;
+    padding-bottom: 10px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.dot-r { background-color: #ff5f56; }
+.dot-y { background-color: #ffbd2e; }
+.dot-g { background-color: #27c93f; }
+
+.console-panel h2 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.console-panel p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+/* Botão RGB Pulsante */
+.btn-cyber {
+    background: transparent;
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 12px 30px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid var(--rgb-green);
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.btn-cyber:hover {
+    background-color: var(--rgb-green);
+    color: var(--bg-deep);
+    box-shadow: 0 0 25px var(--rgb-green);
+}
+
+/* Caixa de saída do efeito Typewriter */
+#terminal-output {
+    margin-top: 25px;
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 1px solid #112214;
+    padding: 15px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--rgb-green);
+    font-size: 1rem;
+    min-height: 60px;
+    line-height: 1.4;
+}
+
+/* Cursor piscando do terminal */
+#terminal-output::after {
+    content: "█";
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    padding: 60px 0 20px 0;
+    color: #2c4234;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Responsividade Inteligente */
+@media (max-width: 768px) {
+    .letter { font-size: 2.5rem; }
+    .wrapper { padding: 20px 10px; }
+}
